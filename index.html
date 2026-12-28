@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROYAL MG AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131b;color:#fff;font-family:Arial,sans-serif}
+header{background:#191e2b;padding:24px 18px;border-bottom:1px solid #343b4c}
+h1{margin:0;color:#d7b56d;font-size:26px}
+header p{color:#aeb5c4;margin-bottom:0}
+main{padding:18px;max-width:700px;margin:auto}
+.card{background:#1b2130;padding:20px;border-radius:14px;margin-bottom:16px;border:1px solid #343b4c}
+h2{font-size:18px;margin-top:0}
+label{display:block;margin:14px 0 7px;color:#d7b56d}
+input,textarea{width:100%;padding:13px;border-radius:8px;border:1px solid #424b5d;background:#101722;color:white;font-size:15px}
+textarea{min-height:110px}
+button{background:#d7b56d;color:#151515;border:0;padding:14px;border-radius:9px;font-weight:bold;width:100%;margin-top:14px;font-size:15px}
+.secondary{background:#30394a;color:white}
+small{color:#aeb5c4}
+.stat{font-size:27px;color:#d7b56d;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>ROYAL MG AI</h1>
+<p>Centro de automatización inmobiliaria</p>
+</header>
+<main>
+<div class="card">
+<h2>Panel de control</h2>
+<p>Publicaciones preparadas</p>
+<div class="stat" id="total">0</div>
+<small>Anuncios guardados en este dispositivo</small>
+</div>
+<div class="card">
+<h2>Crear publicación</h2>
+<label>Nombre de la propiedad</label>
+<input id="nombre" placeholder="Ej. Departamento en Manzanillo">
+<label>Precio</label>
+<input id="precio" placeholder="Ej. $1,500,000">
+<label>Descripción</label>
+<textarea id="descripcion" placeholder="Describe la propiedad..."></textarea>
+<label>Fotografía</label>
+<input id="foto" type="file" accept="image/*">
+<button onclick="guardar()">Guardar publicación</button>
+</div>
+<div class="card">
+<h2>Mis publicaciones</h2>
+<div id="lista">Todavía no tienes anuncios.</div>
+</div>
+<div class="card">
+<h2>Conexión con Facebook</h2>
+<p>La conexión oficial con Meta se configurará en una siguiente etapa.</p>
+<button class="secondary" onclick="alert('La integración con Meta todavía está pendiente de configurar.')">Configurar Facebook próximamente</button>
+</div>
+</main>
+<script>
+let anuncios=JSON.parse(localStorage.getItem("royalAnuncios")||"[]");
+function mostrar(){
+document.getElementById("total").textContent=anuncios.length;
+document.getElementById("lista").innerHTML="";
+if(!anuncios.length){
+document.getElementById("lista").textContent="Todavía no tienes anuncios.";
+return;
+}
+anuncios.forEach((a,i)=>{
+let div=document.createElement("div");
+div.style.padding="12px";
+div.style.borderBottom="1px solid #424b5d";
+let titulo=document.createElement("strong");
+titulo.textContent=a.nombre;
+let precio=document.createElement("p");
+precio.textContent=a.precio;
+let descripcion=document.createElement("p");
+descripcion.textContent=a.descripcion;
+let eliminar=document.createElement("button");
+eliminar.className="secondary";
+eliminar.textContent="Eliminar";
+eliminar.onclick=()=>{anuncios.splice(i,1);guardarDatos();mostrar()};
+div.append(titulo,precio,descripcion,eliminar);
+document.getElementById("lista").appendChild(div);
+});
+}
+function guardar(){
+let nombre=document.getElementById("nombre").value.trim();
+let precio=document.getElementById("precio").value.trim();
+let descripcion=document.getElementById("descripcion").value.trim();
+if(!nombre||!descripcion){alert("Escribe el nombre y descripción.");return;}
+anuncios.push({nombre,precio,descripcion});
+guardarDatos();
+document.getElementById("nombre").value="";
+document.getElementById("precio").value="";
+document.getElementById("descripcion").value="";
+mostrar();
+alert("¡Publicación guardada!");
+}
+function guardarDatos(){
+localStorage.setItem("royalAnuncios",JSON.stringify(anuncios));
+}
+mostrar();
+</script>
+</body>
+</html>
