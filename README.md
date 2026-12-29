@@ -1,1 +1,1 @@
-# royal-mg-ai
+# nexora ia
